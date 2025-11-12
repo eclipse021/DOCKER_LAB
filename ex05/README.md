@@ -1,4 +1,4 @@
-##MySQL 도커 파일 생성 방법
+## MySQL 도커 파일 생성 방법
 
 ```txt
 FROM mysql
@@ -11,7 +11,17 @@ ENV MYSQL_DATABASE=ssardb
 CMD ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
 ```
 
-##UTF 8 설정 확인
+## UTF 8 설정 확인
 ```sh
 SHOW VARIABLES LIKE 'character_set_%';
+```
+
+## 볼륨 옵션으로 호스트 폴더에 연결해 실행하는 법
+```sh
+docker run -d -v "/Users/imjunhyeon/TechCourse 8th/docker_lab/ex05/mysql-volume:/var/lib/mysql" -p 3307:3306 mysql-image
+```
+
+## 이름이 있는 볼륨 사용법
+```sh
+docker run -d -v mysql-volumn:/var/lib/mysql -p 3307:3306 mysql-image 
 ```
